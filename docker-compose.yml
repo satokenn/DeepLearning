@@ -1,0 +1,16 @@
+services:
+  deeplearning:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: deeplearning-study
+    ports:
+      - "8888:8888"
+    volumes:
+      # ホストのプロジェクトディレクトリをコンテナにマウント
+      # コンテナ再起動後もコードの変更が保持される
+      - .:/workspace
+    environment:
+      - MPLBACKEND=Agg
+    # コンテナがクラッシュしても自動再起動しない
+    restart: "no"
